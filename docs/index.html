@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texnomic.Keccak — Ethereum-Flavoured Keccak for .NET 10</title>
+    <meta name="description" content="Managed C# / .NET 10 implementation of the Keccak family (224/256/384/512) using the original Keccak padding adopted by Ethereum. Allocation-free, Span-based, KAT-verified.">
+    <meta name="theme-color" content="#050510">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Texnomic.Keccak">
+    <meta property="og:description" content="Ethereum-flavoured Keccak (original padding) for .NET 10. Allocation-free ref struct hasher, fully unrolled Keccak-f[1600], Span-based API.">
+    <meta property="og:url" content="https://keccak.texnomic.com/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Texnomic.Keccak">
+    <meta name="twitter:description" content="Ethereum-flavoured Keccak for .NET 10 — allocation-free, Span-based, KAT-verified.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow--2" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav__container">
+            <a href="#" class="nav__logo">
+                <svg class="nav__logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2l9 5v10l-9 5-9-5V7z"/>
+                    <path d="M12 22V12"/>
+                    <path d="M3 7l9 5 9-5"/>
+                </svg>
+                <span class="nav__logo-text">Texnomic<span class="nav__logo-accent">.Keccak</span></span>
+            </a>
+            <div class="nav__links">
+                <a href="#features" class="nav__link">Features</a>
+                <a href="#sizes" class="nav__link">Digest Sizes</a>
+                <a href="#quickstart" class="nav__link">Quick Start</a>
+                <a href="#how-it-works" class="nav__link">How It Works</a>
+                <a href="#packages" class="nav__link">Packages</a>
+                <a href="https://github.com/texnomic/Keccak" class="nav__cta" target="_blank" rel="noopener">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+            </div>
+            <button class="nav__mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#features" class="mobile-menu__link">Features</a>
+        <a href="#sizes" class="mobile-menu__link">Digest Sizes</a>
+        <a href="#quickstart" class="mobile-menu__link">Quick Start</a>
+        <a href="#how-it-works" class="mobile-menu__link">How It Works</a>
+        <a href="#packages" class="mobile-menu__link">Packages</a>
+        <a href="https://github.com/texnomic/Keccak" class="mobile-menu__link" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero__container hero__container--stacked">
+            <div class="hero__content hero__content--centered">
+                <div class="hero__badge">
+                    <span class="hero__badge-dot"></span>
+                    Open-Source · .NET 10
+                </div>
+                <h1 class="hero__title">
+                    Texnomic<span class="hero__title-accent">.Keccak</span>
+                </h1>
+                <p class="hero__subtitle">
+                    A managed <strong>.NET 10</strong> implementation of the <strong>Keccak</strong> family (224 / 256 / 384 / 512) using the <strong>original Keccak padding</strong> adopted by Ethereum &mdash; not FIPS-202 SHA-3. Allocation-free <code class="inline-code">ref struct</code> hasher, fully unrolled <code class="inline-code">Keccak-f[1600]</code>, Span-based API.
+                </p>
+                <div class="hero__actions">
+                    <a href="#quickstart" class="btn btn--primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+                        Get Started
+                    </a>
+                    <a href="https://github.com/texnomic/Keccak" class="btn btn--ghost" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        View Source
+                    </a>
+                </div>
+                <div class="hero__stats">
+                    <div class="hero__stat">
+                        <img src="https://img.shields.io/nuget/v/Texnomic.Keccak?style=flat&color=00d4ff&labelColor=0a0a1a&logo=nuget" alt="NuGet">
+                    </div>
+                    <div class="hero__stat">
+                        <img src="https://img.shields.io/nuget/dt/Texnomic.Keccak?style=flat&color=00d4ff&labelColor=0a0a1a&logo=nuget" alt="Downloads">
+                    </div>
+                    <div class="hero__stat">
+                        <img src="https://img.shields.io/github/stars/texnomic/Keccak?style=flat&color=00d4ff&labelColor=0a0a1a&logo=github" alt="GitHub Stars">
+                    </div>
+                    <div class="hero__stat">
+                        <img src="https://img.shields.io/github/license/texnomic/Keccak?style=flat&color=00d4ff&labelColor=0a0a1a" alt="License">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code preview card -->
+            <div class="hero__code">
+                <div class="hero__code-glow" aria-hidden="true"></div>
+                <div class="hero__code-window">
+                    <div class="hero__code-titlebar">
+                        <span class="hero__code-dot hero__code-dot--red"></span>
+                        <span class="hero__code-dot hero__code-dot--amber"></span>
+                        <span class="hero__code-dot hero__code-dot--green"></span>
+                        <span class="hero__code-filename">Program.cs</span>
+                    </div>
+<pre class="hero__code-body"><code><span class="tok-k">using</span> <span class="tok-n">Texnomic.Keccak</span>;
+
+<span class="tok-k">byte</span>[] <span class="tok-v">Digest</span> = <span class="tok-t">Keccak</span>.<span class="tok-m">Hash256</span>(<span class="tok-s">"abc"</span><span class="tok-k">u8</span>);
+
+<span class="tok-c">// 4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45</span>
+<span class="tok-t">Console</span>.<span class="tok-m">WriteLine</span>(<span class="tok-t">Convert</span>.<span class="tok-m">ToHexString</span>(<span class="tok-v">Digest</span>));</code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="hero__scroll">
+            <span>Scroll to explore</span>
+            <div class="hero__scroll-line"></div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Features</span>
+                <h2 class="section__title">Built for <span class="text-gradient">Ethereum</span>.<br>Shaped like <code class="inline-code">HashAlgorithm</code>.</h2>
+                <p class="section__description">A familiar managed surface, allocation-free under the hood. Every hash matches the Keccak variant that Ethereum and the EVM speak &mdash; not the post-FIPS SHA-3.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">Original Keccak Padding</h3>
+                    <p class="feature-card__desc">The <code class="inline-code">0x01 .. 0x80</code> padding rule used by Ethereum, Solidity <code class="inline-code">keccak256</code>, and the EVM &mdash; distinct from FIPS-202 SHA-3's <code class="inline-code">0x06 .. 0x80</code>.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">Allocation-Free Hot Path</h3>
+                    <p class="feature-card__desc">A <code class="inline-code">ref struct</code> hasher backed by inline arrays. State and buffer live on the stack &mdash; no array-pool rentals, no GC traffic.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">Span-Based API</h3>
+                    <p class="feature-card__desc"><code class="inline-code">ReadOnlySpan&lt;byte&gt;</code> in, <code class="inline-code">Span&lt;byte&gt;</code> out. Hash UTF-8 literals (<code class="inline-code">"abc"u8</code>), stack-allocated buffers, or slices &mdash; no copies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">Fully Unrolled Permutation</h3>
+                    <p class="feature-card__desc"><code class="inline-code">Keccak-f[1600]</code> with 24 inlined rounds across all 25 lanes. Hot for the JIT, friendly to the branch predictor.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">KAT-Verified</h3>
+                    <p class="feature-card__desc">Standard Keccak vectors (empty, <code class="inline-code">"abc"</code>, 1&nbsp;M&nbsp;<code class="inline-code">a</code>) plus incremental-vs-one-shot equivalence across all four digest sizes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <h3 class="feature-card__title">Modern .NET 10 + C# Latest</h3>
+                    <p class="feature-card__desc">Nullable-enabled, inline arrays, <code class="inline-code">TreatWarningsAsErrors</code>, deterministic builds, SourceLink, and symbol packages.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digest Sizes Section -->
+    <section class="section section--dark" id="sizes">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Digest Sizes</span>
+                <h2 class="section__title">Four Widths.<br><span class="text-gradient">One Permutation.</span></h2>
+                <p class="section__description">Pick the digest size you need &mdash; the rate adjusts automatically (<code class="inline-code">r = 1600 - 2d</code>). Same <code class="inline-code">Keccak-f[1600]</code> core under all four.</p>
+            </div>
+            <div class="protocols-grid">
+                <div class="protocol-card protocol-card--active">
+                    <div class="protocol-card__status protocol-card__status--done">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">Keccak-224</h3>
+                    <p class="protocol-card__desc">28-byte digest. Rate 1152 bits. <code class="inline-code">Keccak.Hash224</code> or <code class="inline-code">KeccakSize.Bits224</code>.</p>
+                </div>
+                <div class="protocol-card protocol-card--active">
+                    <div class="protocol-card__status protocol-card__status--done">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7v10l10 5 10-5V7z"/><path d="M2 7l10 5 10-5"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">Keccak-256</h3>
+                    <p class="protocol-card__desc">32-byte digest. Rate 1088 bits. <strong>Ethereum's hash</strong> &mdash; addresses, EIP-712, Solidity <code class="inline-code">keccak256</code>.</p>
+                </div>
+                <div class="protocol-card protocol-card--active">
+                    <div class="protocol-card__status protocol-card__status--done">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">Keccak-384</h3>
+                    <p class="protocol-card__desc">48-byte digest. Rate 832 bits. <code class="inline-code">Keccak.Hash384</code> or <code class="inline-code">KeccakSize.Bits384</code>.</p>
+                </div>
+                <div class="protocol-card protocol-card--active">
+                    <div class="protocol-card__status protocol-card__status--done">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">Keccak-512</h3>
+                    <p class="protocol-card__desc">64-byte digest. Rate 576 bits. <code class="inline-code">Keccak.Hash512</code> or <code class="inline-code">KeccakSize.Bits512</code>.</p>
+                </div>
+                <div class="protocol-card protocol-card--active">
+                    <div class="protocol-card__status protocol-card__status--done">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">Incremental Hashing</h3>
+                    <p class="protocol-card__desc"><code class="inline-code">KeccakHasher.Update(...)</code> across any number of chunks. Stream files, network frames, or buffered protocol messages.</p>
+                </div>
+                <div class="protocol-card protocol-card--active">
+                    <div class="protocol-card__status protocol-card__status--done">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div class="protocol-card__icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                    </div>
+                    <h3 class="protocol-card__title">Dynamic Size</h3>
+                    <p class="protocol-card__desc"><code class="inline-code">Keccak.Hash(Data, KeccakSize.BitsXxx)</code> &mdash; pick the width at runtime from a config value or protocol field.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Start Section -->
+    <section class="section" id="quickstart">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Quick Start</span>
+                <h2 class="section__title">Three lines from <span class="text-gradient">install</span> to <span class="text-gradient">digest</span>.</h2>
+                <p class="section__description">No native dependency. No P/Invoke. Just a NuGet install and a Span-shaped API.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step__index">01</div>
+                    <div class="step__body">
+                        <h3 class="step__title">Install the package</h3>
+                        <p class="step__desc">Pure managed code &mdash; runs anywhere .NET 10 runs.</p>
+                        <div class="code-window">
+                            <div class="code-window__tabs">
+                                <span class="code-window__tab code-window__tab--active">dotnet</span>
+                                <span class="code-window__tab">PackageReference</span>
+                            </div>
+<pre class="code-window__body"><code><span class="tok-c">$</span> dotnet add package <span class="tok-s">Texnomic.Keccak</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step__index">02</div>
+                    <div class="step__body">
+                        <h3 class="step__title">One-shot a digest</h3>
+                        <p class="step__desc">Static helpers cover all four widths. Hash UTF-8 literals, byte arrays, or any <code class="inline-code">ReadOnlySpan&lt;byte&gt;</code>.</p>
+                        <div class="code-window">
+                            <div class="code-window__tabs">
+                                <span class="code-window__tab code-window__tab--active">C#</span>
+                            </div>
+<pre class="code-window__body"><code><span class="tok-k">using</span> <span class="tok-n">Texnomic.Keccak</span>;
+
+<span class="tok-k">byte</span>[] <span class="tok-v">D224</span> = <span class="tok-t">Keccak</span>.<span class="tok-m">Hash224</span>(<span class="tok-v">Data</span>);   <span class="tok-c">// 28 bytes</span>
+<span class="tok-k">byte</span>[] <span class="tok-v">D256</span> = <span class="tok-t">Keccak</span>.<span class="tok-m">Hash256</span>(<span class="tok-v">Data</span>);   <span class="tok-c">// 32 bytes — Ethereum's hash</span>
+<span class="tok-k">byte</span>[] <span class="tok-v">D384</span> = <span class="tok-t">Keccak</span>.<span class="tok-m">Hash384</span>(<span class="tok-v">Data</span>);   <span class="tok-c">// 48 bytes</span>
+<span class="tok-k">byte</span>[] <span class="tok-v">D512</span> = <span class="tok-t">Keccak</span>.<span class="tok-m">Hash512</span>(<span class="tok-v">Data</span>);   <span class="tok-c">// 64 bytes</span>
+
+<span class="tok-c">// Or hash into a caller-supplied buffer (zero allocation):</span>
+<span class="tok-t">Span</span>&lt;<span class="tok-k">byte</span>&gt; <span class="tok-v">Out</span> = <span class="tok-k">stackalloc</span> <span class="tok-k">byte</span>[<span class="tok-l">32</span>];
+<span class="tok-t">Keccak</span>.<span class="tok-m">HashTo</span>(<span class="tok-s">"abc"</span><span class="tok-k">u8</span>, <span class="tok-t">KeccakSize</span>.<span class="tok-v">Bits256</span>, <span class="tok-v">Out</span>);</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step__index">03</div>
+                    <div class="step__body">
+                        <h3 class="step__title">Or stream it</h3>
+                        <p class="step__desc">For multi-chunk inputs use the incremental <code class="inline-code">KeccakHasher</code>. It's a <code class="inline-code">ref struct</code> &mdash; lives on the stack, no GC pressure.</p>
+                        <div class="code-window">
+                            <div class="code-window__tabs">
+                                <span class="code-window__tab code-window__tab--active">C#</span>
+                            </div>
+<pre class="code-window__body"><code><span class="tok-t">KeccakHasher</span> <span class="tok-v">Hasher</span> = <span class="tok-k">new</span>(<span class="tok-t">KeccakSize</span>.<span class="tok-v">Bits256</span>);
+
+<span class="tok-v">Hasher</span>.<span class="tok-m">Update</span>(<span class="tok-v">BlockA</span>);
+<span class="tok-v">Hasher</span>.<span class="tok-m">Update</span>(<span class="tok-v">BlockB</span>);
+
+<span class="tok-t">Span</span>&lt;<span class="tok-k">byte</span>&gt; <span class="tok-v">Digest</span> = <span class="tok-k">stackalloc</span> <span class="tok-k">byte</span>[<span class="tok-l">32</span>];
+<span class="tok-v">Hasher</span>.<span class="tok-m">Finish</span>(<span class="tok-v">Digest</span>);</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section section--dark" id="how-it-works">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">How It Works</span>
+                <h2 class="section__title">The <span class="text-gradient">Sponge</span> Construction</h2>
+                <p class="section__description">Keccak is a sponge: the message is <em>absorbed</em> into a 1600-bit state in <code class="inline-code">r</code>-bit blocks, then the digest is <em>squeezed</em> out. The padding byte is the only thing that separates this from FIPS-202 SHA-3.</p>
+            </div>
+            <div class="arch-diagram">
+                <div class="arch-layer arch-layer--1">
+                    <div class="arch-layer__label">Layer 1 · Absorb</div>
+                    <div class="arch-layer__items">
+                        <span class="arch-tag">XOR input into rate</span>
+                        <span class="arch-tag">r = 1600 − 2d</span>
+                        <span class="arch-tag">Block size = r/8 bytes</span>
+                        <span class="arch-tag">Original padding (0x01 .. 0x80)</span>
+                    </div>
+                </div>
+                <div class="arch-connector">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                </div>
+                <div class="arch-layer arch-layer--2">
+                    <div class="arch-layer__label">Layer 2 · Permute · Keccak-f[1600]</div>
+                    <div class="arch-layer__items">
+                        <span class="arch-tag">5 × 5 × 64 state</span>
+                        <span class="arch-tag">24 rounds</span>
+                        <span class="arch-tag">θ · ρ · π · χ · ι</span>
+                        <span class="arch-tag">Fully unrolled</span>
+                    </div>
+                </div>
+                <div class="arch-connector">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                </div>
+                <div class="arch-layer arch-layer--3">
+                    <div class="arch-layer__label">Layer 3 · Squeeze</div>
+                    <div class="arch-layer__items">
+                        <span class="arch-tag">Read first d bytes of state</span>
+                        <span class="arch-tag">Little-endian lanes</span>
+                        <span class="arch-tag">Single squeeze (d ≤ rate)</span>
+                    </div>
+                </div>
+                <div class="arch-connector">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                </div>
+                <div class="arch-layer arch-layer--4">
+                    <div class="arch-layer__label">Verify · Known-Answer Tests</div>
+                    <div class="arch-layer__items">
+                        <span class="arch-tag">Empty input</span>
+                        <span class="arch-tag">"abc"</span>
+                        <span class="arch-tag">1 000 000 × 'a'</span>
+                        <span class="arch-tag">Incremental ≡ one-shot</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms Section -->
+    <section class="section" id="platforms">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Platforms</span>
+                <h2 class="section__title">Pure <span class="text-gradient">Managed</span>.</h2>
+                <p class="section__description">No native dependency, no per-RID sub-package. Runs anywhere .NET 10 runs &mdash; including Native AOT.</p>
+            </div>
+            <div class="platforms-showcase">
+                <div class="platforms-row">
+                    <div class="platform-item">
+                        <div class="platform-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                        </div>
+                        <span class="platform-item__name">Windows</span>
+                        <span class="platform-item__detail">x64 · arm64</span>
+                    </div>
+                    <div class="platform-item">
+                        <div class="platform-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.504 0c-.155 0-.311.015-.465.035l-.005.004a12.44 12.44 0 00-.57.098c-.37.08-.736.2-1.095.36a8.137 8.137 0 00-1.03.575 5.898 5.898 0 00-.85.67l-.078.075a6.137 6.137 0 00-.712.81 5.444 5.444 0 00-.496.78c-.16.303-.29.63-.395.978-.105.35-.179.72-.23 1.105-.05.38-.075.78-.075 1.19v1.06c0 1.04.12 1.995.34 2.87.22.88.54 1.68.97 2.4.43.72.95 1.35 1.555 1.89.6.54 1.285.97 2.045 1.29a6.7 6.7 0 002.505.48 6.7 6.7 0 002.505-.48c.76-.32 1.445-.75 2.045-1.29.605-.54 1.125-1.17 1.555-1.89.43-.72.75-1.52.97-2.4.22-.875.34-1.83.34-2.87v-1.06c0-.41-.025-.81-.075-1.19-.05-.385-.125-.755-.23-1.105a4.817 4.817 0 00-.395-.978 5.444 5.444 0 00-.496-.78 6.137 6.137 0 00-.712-.81l-.078-.075a5.898 5.898 0 00-.85-.67 8.137 8.137 0 00-1.03-.575 5.96 5.96 0 00-1.095-.36 12.44 12.44 0 00-.57-.098l-.005-.004A3.766 3.766 0 0012.504 0z"/></svg>
+                        </div>
+                        <span class="platform-item__name">Linux</span>
+                        <span class="platform-item__detail">x64 · arm64</span>
+                    </div>
+                    <div class="platform-item">
+                        <div class="platform-item__icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                        </div>
+                        <span class="platform-item__name">macOS</span>
+                        <span class="platform-item__detail">x64 · arm64</span>
+                    </div>
+                </div>
+                <div class="platforms-arch">
+                    <h3 class="platforms-arch__title">No runtime sub-packages</h3>
+                    <div class="platforms-arch__grid">
+                        <div class="arch-chip"><span class="arch-chip__icon">●</span> Pure managed C#</div>
+                        <div class="arch-chip"><span class="arch-chip__icon">●</span> Native AOT-ready</div>
+                        <div class="arch-chip"><span class="arch-chip__icon">●</span> Single nupkg</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NuGet Packages Section -->
+    <section class="section section--dark" id="packages">
+        <div class="section__container">
+            <div class="section__header">
+                <span class="section__label">Packages</span>
+                <h2 class="section__title">One Package on <span class="text-gradient">NuGet</span></h2>
+                <p class="section__description">No runtime sub-packages. No native binaries. Just install <code class="inline-code">Texnomic.Keccak</code> and start hashing.</p>
+            </div>
+            <div class="packages-grid">
+                <a class="package-card" href="https://www.nuget.org/packages/Texnomic.Keccak" target="_blank" rel="noopener">
+                    <div class="package-card__name">Texnomic.Keccak</div>
+                    <img src="https://img.shields.io/nuget/v/Texnomic.Keccak?style=flat&color=00d4ff&labelColor=0a0a1a&logo=nuget" alt="NuGet" loading="lazy">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section section--cta">
+        <div class="section__container">
+            <div class="cta">
+                <div class="cta__glow" aria-hidden="true"></div>
+                <h2 class="cta__title">Need <code class="inline-code">keccak256</code> in .NET?</h2>
+                <p class="cta__desc">Install the package. Hash a span. Get back the exact bytes that the EVM would.</p>
+                <div class="cta__actions">
+                    <a href="https://www.nuget.org/packages/Texnomic.Keccak" class="btn btn--primary btn--lg" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Install from NuGet
+                    </a>
+                    <a href="https://github.com/texnomic/Keccak#readme" class="btn btn--ghost btn--lg" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+                        Read the Docs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <div class="footer__logo">
+                        <svg class="footer__logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2l9 5v10l-9 5-9-5V7z"/>
+                            <path d="M12 22V12"/>
+                            <path d="M3 7l9 5 9-5"/>
+                        </svg>
+                        <span class="footer__logo-text">Texnomic<span class="footer__logo-accent">.Keccak</span></span>
+                    </div>
+                    <p class="footer__tagline">Ethereum-flavoured Keccak for .NET 10 &mdash; allocation-free, Span-based, KAT-verified.</p>
+                </div>
+                <div class="footer__links">
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Project</h4>
+                        <a href="https://github.com/texnomic/Keccak" target="_blank" rel="noopener">GitHub</a>
+                        <a href="https://github.com/texnomic/Keccak/releases" target="_blank" rel="noopener">Releases</a>
+                        <a href="https://github.com/texnomic/Keccak/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+                        <a href="https://github.com/texnomic/Keccak#readme" target="_blank" rel="noopener">Documentation</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Package</h4>
+                        <a href="https://www.nuget.org/packages/Texnomic.Keccak" target="_blank" rel="noopener">Texnomic.Keccak</a>
+                        <a href="https://www.nuget.org/profiles/Texnomic" target="_blank" rel="noopener">All Texnomic packages</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Spec</h4>
+                        <a href="https://keccak.team/" target="_blank" rel="noopener">Keccak Team</a>
+                        <a href="https://ethereum.org/" target="_blank" rel="noopener">Ethereum</a>
+                        <a href="https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf" target="_blank" rel="noopener">FIPS-202 (SHA-3)</a>
+                        <a href="https://github.com/texnomic/Keccak/issues" target="_blank" rel="noopener">Report an Issue</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2026 Texnomic. Released under the MIT License.</p>
+                <div class="footer__meta">
+                    <span>Original Keccak padding &mdash; the variant adopted by Ethereum.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

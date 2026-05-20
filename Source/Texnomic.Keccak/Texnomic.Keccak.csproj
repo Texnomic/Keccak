@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>Texnomic.Keccak</PackageId>
+    <Title>Texnomic.Keccak</Title>
+    <Description>Managed C# implementation of the Keccak family (224/256/384/512) using the original Keccak padding (0x01) — the variant adopted by Ethereum, distinct from the FIPS-202 SHA-3 variant. Allocation-free ref struct hasher, fully unrolled Keccak-f[1600] permutation, Span-based API.</Description>
+    <Summary>Ethereum-flavoured Keccak (original padding) for .NET 10 — allocation-free, Span-based, KAT-verified.</Summary>
+
+    <RootNamespace>Texnomic.Keccak</RootNamespace>
+    <AssemblyName>Texnomic.Keccak</AssemblyName>
+
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Texnomic.Keccak.Tests" />
+  </ItemGroup>
+
+</Project>
