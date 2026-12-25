@@ -3,9 +3,9 @@
 [![NuGet](https://img.shields.io/nuget/v/Texnomic.Keccak.svg)](https://www.nuget.org/packages/Texnomic.Keccak/)
 [![Downloads](https://img.shields.io/nuget/dt/Texnomic.Keccak.svg)](https://www.nuget.org/packages/Texnomic.Keccak/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4.svg)](https://dotnet.microsoft.com/)
+[![.NET 11](https://img.shields.io/badge/.NET-11.0-512BD4.svg)](https://dotnet.microsoft.com/)
 
-Managed C# / .NET 10 implementation of the **Keccak** family (224 / 256 / 384 / 512) using the **original Keccak padding** (`0x01 .. 0x80`) — the variant adopted by Ethereum, *not* FIPS-202 SHA-3. Allocation-free `ref struct` hasher, fully unrolled `Keccak-f[1600]` permutation, Span-based API throughout.
+Managed C# / .NET 11 implementation of the **Keccak** family (224 / 256 / 384 / 512) using the **original Keccak padding** (`0x01 .. 0x80`) — the variant adopted by Ethereum, *not* FIPS-202 SHA-3. Allocation-free `ref struct` hasher, fully unrolled `Keccak-f[1600]` permutation, Span-based API throughout.
 
 > ⚠️ This is **not** SHA-3 (FIPS-202). FIPS-202 SHA-3 uses the `0x06 .. 0x80` padding rule and produces different digests for the same input. Ethereum standardised on Keccak before FIPS-202 was finalised, hence the divergence. If you need FIPS-202 SHA-3, use `System.Security.Cryptography.SHA3_256` / `SHA3_512`.
 
@@ -88,7 +88,7 @@ For a single short message (e.g. 32-byte input → 32-byte digest) the entire ha
 
 ## Supported platforms
 
-Pure managed code — runs anywhere .NET 10 runs:
+Pure managed code — runs anywhere .NET 11 runs:
 
 | OS | Architecture | Status |
 |---|---|---|
